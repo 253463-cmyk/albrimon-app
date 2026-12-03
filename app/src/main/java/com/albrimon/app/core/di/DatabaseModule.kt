@@ -12,7 +12,10 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-/** Hilt: cómo crear la base de datos Room y sus DAOs. */
+/**
+ * **Qué es:** Módulo Hilt.
+ * **Función principal:** Indica a Hilt cómo crear la base de datos Room y sus DAOs.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {

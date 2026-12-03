@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -15,8 +17,8 @@ android {
         applicationId = "com.albrimon.app"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "26.1.0"
+        versionCode = 3
+        versionName = "26.2.0"
 
         // URL de la API. Emulador: 10.0.2.2 apunta a la compu donde corre el backend.
         // En un celular físico se cambia en gradle.properties: albrimon.baseUrl=http://192.168.X.X:8080/api/
@@ -27,11 +29,37 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Firma de release: los datos del keystore viven en keystore.properties (NO se sube a Git).
+    // Plantilla: keystore.properties.example. Sin ese archivo, "release" se compila pero sin firmar.
+    val keystoreProps = Properties().apply {
+        val file = rootProject.file("keystore.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+    signingConfigs {
+        create("release") {
+            if (keystoreProps.isNotEmpty()) {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            // Solo en debug se permite HTTP (emulador / red local). Ver AndroidManifest.xml.
+            manifestPlaceholders["usesCleartext"] = "true"
+        }
         release {
+            // Release exige HTTPS. La URL del servidor publicado se define con albrimon.releaseBaseUrl.
+            manifestPlaceholders["usesCleartext"] = "false"
+            val releaseUrl = providers.gradleProperty("albrimon.releaseBaseUrl")
+                .orElse("https://albrimon-app.onrender.com/api/").get()
+            buildConfigField("String", "BASE_URL", "\"$releaseUrl\"")
+            if (keystoreProps.isNotEmpty()) signingConfig = signingConfigs.getByName("release")
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }

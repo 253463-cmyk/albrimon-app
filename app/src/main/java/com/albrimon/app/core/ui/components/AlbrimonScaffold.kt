@@ -24,8 +24,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.albrimon.app.navigation.Routes
 import com.albrimon.app.core.ui.theme.RojoVino
+import com.albrimon.app.navigation.Routes
+
 private data class BottomItem(
     val route: String,
     val label: String,
@@ -40,7 +41,10 @@ private val bottomItems = listOf(
     BottomItem(Routes.SCRAPS, "Retazos", Icons.Filled.Eco, Icons.Outlined.Eco)
 )
 
-/** Scaffold con la barra inferior fija (Inicio, Clientes, Proyectos, Retazos). */
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Estructura base de las pantallas principales con la barra de navegación inferior (Inicio, Clientes, Proyectos, Retazos).
+ */
 @Composable
 fun AlbrimonScaffold(
     navController: NavController,

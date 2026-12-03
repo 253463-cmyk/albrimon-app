@@ -47,6 +47,10 @@ private fun money(value: Double): String = pesos.format(value)
 
 private val decimalKeyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal)
 
+/**
+ * **Qué es:** Pantalla Compose.
+ * **Función principal:** Calculadora de costos: materiales, mano de obra, imprevistos e IVA con total estimado.
+ */
 @Composable
 fun CostCalculatorScreen(
     navController: NavController,

@@ -14,7 +14,10 @@ import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
 
-/** Convierte un texto en un código QR (matriz de ZXing -> Bitmap blanco y negro). */
+/**
+ * **Qué es:** Utilidad.
+ * **Función principal:** Convierte un texto en un código QR (ZXing) listo para dibujar.
+ */
 fun generateQrBitmap(content: String, sizePx: Int = 512): Bitmap {
     val matrix = QRCodeWriter().encode(
         content,
@@ -29,7 +32,12 @@ fun generateQrBitmap(content: String, sizePx: Int = 512): Bitmap {
     return Bitmap.createBitmap(pixels, sizePx, sizePx, Bitmap.Config.ARGB_8888)
 }
 
-/** Muestra un QR en Compose. Se genera una sola vez por contenido. */
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Muestra un código QR en pantalla, con descripción para lectores de pantalla.
+ *
+ * Muestra un QR en Compose. Se genera una sola vez por contenido.
+ */
 @Composable
 fun QrCodeImage(content: String, size: Dp = 200.dp, contentDescription: String? = null) {
     val bitmap = remember(content) { generateQrBitmap(content).asImageBitmap() }

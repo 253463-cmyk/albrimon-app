@@ -1,7 +1,9 @@
 package com.albrimon.app.navigation
 
-import android.net.Uri
-
+/**
+ * **Qué es:** Objeto de rutas.
+ * **Función principal:** Centraliza los nombres de las rutas de navegación y sus argumentos.
+ */
 object Routes {
     const val WELCOME = "welcome"
     const val LOGIN = "login"
@@ -36,7 +38,4 @@ object Routes {
     const val PROJECT_DETAIL = "$PROJECT_DETAIL_PREFIX/{projectId}"
     fun projectDetail(id: Long) = "$PROJECT_DETAIL_PREFIX/$id"
     const val PROJECT_FORM = "project_form"
-
-    const val SOON = "soon/{title}"
-    fun soon(title: String) = "soon/${Uri.encode(title)}"
 }

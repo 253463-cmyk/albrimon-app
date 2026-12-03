@@ -1,0 +1,35 @@
+# Levanta la base de datos PostgreSQL y la API con un solo comando:
+#   cp .env.example .env   (y edita JWT_SECRET y DB_PASSWORD)
+#   docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: albrimon
+      POSTGRES_USER: albrimon
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en el archivo .env}
+    volumes:
+      - albrimon-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U albrimon -d albrimon"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      DATABASE_URL: postgres://albrimon:${DB_PASSWORD}@db:5432/albrimon
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en el archivo .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+    ports:
+      - "8080:8080"
+
+volumes:
+  albrimon-data:

@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Firma de la app: NUNCA se suben
+*.jks
+*.keystore
+keystore.properties
+/release

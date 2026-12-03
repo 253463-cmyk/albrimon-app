@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import com.albrimon.app.domain.model.Session
+import com.albrimon.app.domain.model.auth.Session
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -14,7 +14,12 @@ import kotlinx.coroutines.flow.map
 
 private val Context.sessionDataStore by preferencesDataStore(name = "albrimon_session")
 
-/** Sesión persistente con DataStore: sobrevive al cierre de la app. */
+/**
+ * **Qué es:** Almacén de sesión (DataStore).
+ * **Función principal:** Guarda el JWT y los datos del usuario para mantener la sesión al cerrar y abrir la app.
+ *
+ * Sesión persistente con DataStore: sobrevive al cierre de la app.
+ */
 @Singleton
 class TokenStore @Inject constructor(
     @ApplicationContext context: Context

@@ -23,7 +23,7 @@ private val LightColorScheme = lightColorScheme(
     onSurface = TextoOscuro,
     surfaceVariant = BeigeOscuro,
     onSurfaceVariant = TextoSuave,
-    outline = Dorado
+    outline = DoradoBorde
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -45,6 +45,10 @@ private val DarkColorScheme = darkColorScheme(
     outline = Dorado
 )
 
+/**
+ * **Qué es:** Tema Compose.
+ * **Función principal:** Aplica colores, tipografía y formas de Albrimon; sigue el modo claro u oscuro del sistema.
+ */
 @Composable
 fun AlbrimonTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

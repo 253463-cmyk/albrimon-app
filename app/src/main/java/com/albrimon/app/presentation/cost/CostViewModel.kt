@@ -8,7 +8,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-/** Estado de la calculadora de costos. Sobrevive a la rotación de pantalla (vive en el ViewModel). */
+/**
+ * **Qué es:** ViewModel (MVVM).
+ * **Función principal:** Mantiene los datos de la calculadora y calcula el costo con CostCalculator.
+ *
+ * Estado de la calculadora de costos. Sobrevive a la rotación de pantalla (vive en el ViewModel).
+ */
 @HiltViewModel
 class CostViewModel @Inject constructor() : ViewModel() {
 
