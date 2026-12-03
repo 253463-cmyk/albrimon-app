@@ -10,10 +10,10 @@
         android:name="android.hardware.camera"
         android:required="false" />
 
-    <!-- usesCleartextTraffic: permite HTTP para el backend local de la demostración -->
+    <!-- usesCleartextTraffic: HTTP solo en debug (backend local); en release es false (ver app/build.gradle.kts) -->
     <application
         android:name=".AlbrimonApp"
-        android:usesCleartextTraffic="true"
+        android:usesCleartextTraffic="${usesCleartext}"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

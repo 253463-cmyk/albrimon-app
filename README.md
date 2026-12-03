@@ -1,6 +1,6 @@
 # Albrimon
 
-App Android para diseñadores de moda y sus clientas. Versión **26.1.1**.
+App Android para diseñadores de moda y sus clientas. Versión **26.2.0**.
 
 Permite registrar clientes con sus medidas, crear proyectos (prendas) con piezas de patronaje, administrar retazos de tela con foto, calcular un plan de corte y los costos de una prenda, generar la ficha técnica en PDF y vincular la cuenta de una clienta con su ficha mediante un código QR.
 
@@ -8,7 +8,7 @@ Permite registrar clientes con sus medidas, crear proyectos (prendas) con piezas
 
 - **Clientes:** alta, lista y detalle con medidas corporales.
 - **Proyectos:** fecha de entrega, estado, cliente asociado y piezas (nombre, ancho y alto en cm).
-- **Retazos:** foto desde cámara o galería, medidas y cantidad.
+- **Retazos:** foto desde cámara o galería, tipo de tela, color, medidas y disponibilidad.
 - **Plan de corte:** acomoda las piezas de un proyecto en los retazos disponibles (`CutPlanner`).
 - **Costos:** materiales, mano de obra, imprevistos (%) e IVA (`CostCalculator`).
 - **Ficha técnica en PDF:** proyecto, cliente, medidas y piezas; se comparte por WhatsApp, correo, Drive, etc.
@@ -28,7 +28,8 @@ Roles: `DISENADOR` (administra todo) y `CLIENTE` (ve los proyectos vinculados).
 | Cámara | Cámara y galería con `FileProvider` |
 | PDF | `android.graphics.pdf.PdfDocument` |
 | QR | ZXing (generar) y zxing-android-embedded (escanear) |
-| Backend | Spring Boot, SQLite, JWT (carpeta `albrimon-backend`) |
+| Backend | Node.js 22, Express 5, PostgreSQL, JWT (carpeta `backend/`) |
+| Accesibilidad | Contraste WCAG AA, etiquetas para TalkBack, áreas táctiles de 48 dp |
 
 ## Integraciones (rúbrica)
 
@@ -40,35 +41,48 @@ Roles: `DISENADOR` (administra todo) y `CLIENTE` (ve los proyectos vinculados).
 
 ```
 app/src/main/java/com/albrimon/app/
-├── core/          DI (Hilt) y componentes de UI
-├── data/          remote (API), local (Room, DataStore), repository, file (PDF, fotos)
-├── domain/        modelos, CutPlanner, CostCalculator
-├── navigation/    rutas y NavGraph
-└── presentation/  pantallas y ViewModels por módulo
+├── core/           di (Hilt) · ui/theme · ui/components · ui/util · util
+├── data/
+│   ├── remote/     AlbrimonApi (único servicio Retrofit), AuthInterceptor, ApiResult
+│   │   └── dto/    auth · client · project · scrap  (un DTO y su mapper por archivo)
+│   ├── local/      Room (dao, entity), DataStore (TokenStore), PhotoStorage
+│   ├── repository/ implementaciones (*RepositoryImpl)
+│   └── file/       generador de la ficha técnica en PDF
+├── domain/
+│   ├── model/      auth · client · project · scrap · cut · cost  (un modelo por archivo)
+│   ├── repository/ contratos (interfaces)
+│   └── cut, cost   CutPlanner, CostCalculator
+├── navigation/     Routes, AppNavGraph, StartViewModel
+└── presentation/   una carpeta por pantalla con Screen + ViewModel + UiState
+    ├── auth/       login · register · welcome · common
+    ├── client/     list · detail · form
+    ├── project/    list · detail · form
+    ├── scrap/      list · form · plan
+    └── home · cost
+backend/            API REST y esquema de la base de datos (ver backend/README.md)
+docs/               DESPLIEGUE.md · FIRMA_Y_RELEASE.md · ENTREGA_CONTEXTO.md
 ```
 
-Flujo de datos: **API → Repository → ViewModel → UI**.
+Flujo de datos (MVVM): **API / Room → Repository → ViewModel (StateFlow) → UI Compose**.
+Cada clase lleva un KDoc con "Qué es" y "Función principal".
 
 ## Requisitos
 
 - Android Studio reciente con SDK Android (minSdk 24).
-- JDK 21 o superior para el backend y Maven 3.9+.
+- Para correr tu propia API: Docker, o Node 20+ y PostgreSQL 14+.
 
 ## Cómo correr el backend
 
-Desde la carpeta `albrimon-backend`, en PowerShell:
+Guía completa en `backend/README.md` y `docs/DESPLIEGUE.md`. En resumen:
 
 ```powershell
-$env:BOOTSTRAP_DESIGNER_NAME="Confeccionador Albrimon"
-$env:BOOTSTRAP_DESIGNER_EMAIL="disenador@albrimon.local"
-$env:BOOTSTRAP_DESIGNER_PASSWORD="<elige-una-contraseña>"
-$env:JWT_SECRET="pon-aqui-una-clave-aleatoria-de-32-caracteres-o-mas"
-mvn spring-boot:run
+cd backend
+Copy-Item .env.example .env     # edita JWT_SECRET (32+ caracteres) y DB_PASSWORD
+docker compose up -d --build
+Invoke-RestMethod http://localhost:8080/api/health
 ```
 
-La API queda en `http://localhost:8080/api`. La base SQLite se crea en `./data/albrimon.db`. Para comprobar que responde: `http://localhost:8080/api/health`.
-
-Los valores entre `<...>` los eliges tú. Con el correo y la contraseña que pongas se inicia sesión como diseñador en la app. No guardes contraseñas reales en el repositorio.
+Los valores los eliges tú; no guardes contraseñas reales en el repositorio. Para ser diseñador, regístrate en la app **sin** código de vínculo.
 
 ## Cómo correr la app
 
@@ -79,9 +93,8 @@ Los valores entre `<...>` los eliges tú. Con el correo y la contraseña que pon
 
 Por defecto la app usa `http://10.0.2.2:8080/api/`, que es como el emulador de Android llega al `localhost` de la PC.
 
-El backend de demostración está publicado en `https://albrimon-api.onrender.com`. En el plan gratuito el servicio se 
-duerme tras 15 minutos sin uso, así que el primer arranque puede tardar cerca de un minuto. Para usarlo, define 
-en `~/.gradle/gradle.properties`: `albrimon.baseUrl=https://albrimon-api.onrender.com/api/`.
+Si publicas la API en la nube (ver `docs/DESPLIEGUE.md`), define en `~/.gradle/gradle.properties`:
+`albrimon.baseUrl=https://TU-SERVICIO/api/` (debug) y `albrimon.releaseBaseUrl=https://TU-SERVICIO/api/` (release). En planes gratuitos el servicio puede "dormirse" y el primer arranque tardar cerca de un minuto.
 
 En un **celular físico** usa la IP de la PC en la misma red Wi-Fi. Agrega esta línea en `gradle.properties` y sincroniza:
 
@@ -89,11 +102,12 @@ En un **celular físico** usa la IP de la PC en la misma red Wi-Fi. Agrega esta 
 albrimon.baseUrl=http://192.168.X.X:8080/api/
 ```
 
-Si no conecta, permite Java (puerto 8080) en el firewall de Windows para redes privadas.
+Si no conecta, permite el puerto 8080 en el firewall de Windows para redes privadas.
 
 ## Generar el APK
 
-**Build → Build Bundle(s) / APK(s) → Build APK(s)**. El archivo queda en `app/build/outputs/apk/debug/app-debug.apk`.
+- **Debug (pruebas):** *Build → Build Bundle(s) / APK(s) → Build APK(s)*. Queda en `app/build/outputs/apk/debug/app-debug.apk`.
+- **Release firmado (APK y AAB):** ver `docs/FIRMA_Y_RELEASE.md`. El release exige HTTPS y el keystore **no** se sube a Git.
 
 ## Pruebas
 
@@ -103,9 +117,15 @@ Pruebas unitarias de `CutPlanner` y `CostCalculator`:
 ./gradlew testDebugUnitTest
 ```
 
+Pruebas de la API (29 de integración):
+
+```
+cd backend && npm install && npm test
+```
+
 ## Flujo de trabajo en Git
 
-Ramas `feat/...` → Pull Request → `develop`. `main` contiene la versión estable.
+Ramas `feat/...` → Pull Request → `develop`. `main` contiene la versión estable y cada entrega se marca con una etiqueta (`v26.2.0`).
 
 ## Equipo
 
