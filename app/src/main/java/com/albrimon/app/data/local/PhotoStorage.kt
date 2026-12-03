@@ -12,10 +12,10 @@ import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Foto nueva lista para que la cámara escriba en [uri]; [relativePath] es lo que se guarda en la BD. */
-data class NewPhoto(val relativePath: String, val uri: Uri)
-
 /**
+ * **Qué es:** Almacenamiento de archivos.
+ * **Función principal:** Crea, importa y elimina las fotos de retazos en el almacenamiento privado de la app (sin permisos de almacenamiento).
+ *
  * Fotos de retazos en el almacenamiento PRIVADO de la app (filesDir/scrap_photos).
  * No necesita permisos de almacenamiento; la cámara escribe mediante FileProvider.
  */
@@ -64,6 +64,9 @@ class PhotoStorage @Inject constructor(
 }
 
 /**
+ * **Qué es:** Utilidad.
+ * **Función principal:** Resuelve la ruta relativa de una foto de retazo a su archivo real, si existe.
+ *
  * Archivo de la foto de un retazo, o null si la ruta no es válida (fuera de scrap_photos) o no existe.
  * Función suelta para que las pantallas la usen con LocalContext sin depender del contenedor de Hilt.
  */

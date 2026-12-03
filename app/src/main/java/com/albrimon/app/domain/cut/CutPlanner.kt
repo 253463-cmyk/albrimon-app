@@ -1,45 +1,19 @@
 package com.albrimon.app.domain.cut
 
-/*
- * Optimizador de cortes por estantes (shelf packing). Kotlin puro, sin dependencias de Android,
- * para poder probarlo con JUnit. Todas las medidas en milímetros.
+import com.albrimon.app.domain.model.cut.CutPlan
+import com.albrimon.app.domain.model.cut.Piece
+import com.albrimon.app.domain.model.cut.Placement
+import com.albrimon.app.domain.model.cut.ScrapSlot
+import com.albrimon.app.domain.model.cut.ScrapUse
+
+/**
+ * **Qué es:** Objeto de lógica de negocio.
+ * **Función principal:** Acomoda las piezas de un proyecto sobre los retazos disponibles (algoritmo de estantes) y calcula el aprovechamiento.
  *
- * Regla: las piezas se ordenan de la más grande a la más chica y se colocan en filas (estantes)
- * dentro del retazo. Se prueba primero el retazo más pequeño donde quepa, para conservar los grandes.
- * Una pieza solo se gira 90° si la pieza lo permite Y el retazo no tiene hilo/estampado direccional.
+ * Optimizador de cortes por estantes (shelf packing). Kotlin puro, sin dependencias de Android, para poder probarlo con JUnit. Todas las medidas en milímetros.
+ *
+ * Regla: las piezas se ordenan de la más grande a la más chica y se colocan en filas (estantes) dentro del retazo. Se prueba primero el retazo más pequeño donde quepa, para conservar los grandes. Una pieza solo se gira 90° si la pieza lo permite Y el retazo no tiene hilo/estampado direccional.
  */
-
-data class Piece(val id: Long, val name: String, val w: Int, val h: Int, val canRotate: Boolean)
-
-data class ScrapSlot(val id: Long, val name: String, val w: Int, val h: Int, val hasGrain: Boolean)
-
-data class Placement(
-    val pieceId: Long,
-    val scrapId: Long,
-    val x: Int,
-    val y: Int,
-    val w: Int,
-    val h: Int,
-    val rotated: Boolean
-)
-
-/** Resultado por retazo usado; es lo que se envía a POST /api/scraps/apply-plan. */
-data class ScrapUse(
-    val scrapId: Long,
-    val usedAreaMm2: Long,
-    val leftoverWmm: Int,
-    val leftoverHmm: Int,
-    val usagePct: Double
-)
-
-data class CutPlan(
-    val placements: List<Placement>,
-    val unplaced: List<Piece>,
-    val uses: List<ScrapUse>
-) {
-    val isComplete: Boolean get() = unplaced.isEmpty() && placements.isNotEmpty()
-}
-
 object CutPlanner {
 
     /** Un sobrante menor a esto (en ambas medidas) no se registra como retazo útil. */

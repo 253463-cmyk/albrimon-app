@@ -1,21 +1,12 @@
 package com.albrimon.app.presentation.cost
 
-import com.albrimon.app.domain.cost.CostBreakdown
 import com.albrimon.app.domain.cost.CostCalculator
-import com.albrimon.app.domain.cost.MaterialLine
+import com.albrimon.app.domain.model.cost.CostBreakdown
 
-/** Un renglón de material tal como lo escribe el usuario (texto, para no perder lo que teclea). */
-data class MaterialInput(
-    val id: Int,
-    val name: String = "",
-    val unit: String = "",
-    val quantity: String = "",
-    val unitPrice: String = ""
-) {
-    fun toLine() = MaterialLine(CostCalculator.parse(quantity), CostCalculator.parse(unitPrice))
-    val subtotal: Double get() = toLine().subtotal
-}
-
+/**
+ * **Qué es:** Estado de UI (UiState).
+ * **Función principal:** Materiales y porcentajes escritos por el usuario; el desglose se calcula a partir de ellos.
+ */
 data class CostUiState(
     val materials: List<MaterialInput> = listOf(MaterialInput(id = 1)),
     val labor: String = "",

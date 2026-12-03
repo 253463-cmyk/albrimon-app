@@ -27,10 +27,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.albrimon.app.domain.model.Project
 import com.albrimon.app.core.ui.theme.RojoVino
 import com.albrimon.app.core.ui.theme.RosaSuave
+import com.albrimon.app.domain.model.project.Project
 
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Tarjeta de un proyecto en la lista: nombre, cliente, estado y fecha de entrega.
+ */
 @Composable
 fun ProjectCard(project: Project, onClick: () -> Unit) {
     Card(

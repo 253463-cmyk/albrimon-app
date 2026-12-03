@@ -1,19 +1,19 @@
 package com.albrimon.app.data.remote
 
-import com.albrimon.app.data.remote.dto.ApplyPlanRequest
-import com.albrimon.app.data.remote.dto.AuthResponse
-import com.albrimon.app.data.remote.dto.ClientDto
-import com.albrimon.app.data.remote.dto.ClientRequest
-import com.albrimon.app.data.remote.dto.LoginRequest
-import com.albrimon.app.data.remote.dto.PieceDto
-import com.albrimon.app.data.remote.dto.PieceRequest
-import com.albrimon.app.data.remote.dto.ProjectDto
-import com.albrimon.app.data.remote.dto.ProjectRequest
-import com.albrimon.app.data.remote.dto.RegisterRequest
-import com.albrimon.app.data.remote.dto.ScrapDto
-import com.albrimon.app.data.remote.dto.ScrapRequest
-import com.albrimon.app.data.remote.dto.UsageDto
-import com.albrimon.app.data.remote.dto.UserDto
+import com.albrimon.app.data.remote.dto.auth.AuthResponse
+import com.albrimon.app.data.remote.dto.auth.LoginRequest
+import com.albrimon.app.data.remote.dto.auth.RegisterRequest
+import com.albrimon.app.data.remote.dto.auth.UserDto
+import com.albrimon.app.data.remote.dto.client.ClientDto
+import com.albrimon.app.data.remote.dto.client.ClientRequest
+import com.albrimon.app.data.remote.dto.project.PieceDto
+import com.albrimon.app.data.remote.dto.project.PieceRequest
+import com.albrimon.app.data.remote.dto.project.ProjectDto
+import com.albrimon.app.data.remote.dto.project.ProjectRequest
+import com.albrimon.app.data.remote.dto.scrap.ApplyPlanRequest
+import com.albrimon.app.data.remote.dto.scrap.ScrapDto
+import com.albrimon.app.data.remote.dto.scrap.ScrapRequest
+import com.albrimon.app.data.remote.dto.scrap.UsageDto
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -21,7 +21,12 @@ import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
 
-/** Contrato REST del backend (Spring Boot). La URL base termina en /api/. */
+/**
+ * **Qué es:** Servicio API (Retrofit).
+ * **Función principal:** Único contrato REST de la app con el backend: autenticación, clientes, proyectos, piezas y retazos.
+ *
+ * Contrato REST del backend (Node.js + Express + PostgreSQL, carpeta backend/). La URL base termina en /api/.
+ */
 interface AlbrimonApi {
 
     // ---------- Autenticación ----------

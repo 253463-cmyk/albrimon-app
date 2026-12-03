@@ -1,5 +1,6 @@
 package com.albrimon.app.domain.cost
 
+import com.albrimon.app.domain.model.cost.MaterialLine
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

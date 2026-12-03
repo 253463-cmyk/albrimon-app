@@ -13,13 +13,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -30,25 +29,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.albrimon.app.core.ui.components.AlbrimonScaffold
 import com.albrimon.app.BuildConfig
+import com.albrimon.app.core.ui.components.AlbrimonScaffold
 import com.albrimon.app.core.ui.components.InitialsAvatar
 import com.albrimon.app.core.ui.components.NotificationBell
 import com.albrimon.app.core.ui.theme.AccentFont
-import com.albrimon.app.core.ui.theme.Dorado
 import com.albrimon.app.core.ui.theme.RosaEmpolvado
 import com.albrimon.app.core.ui.theme.TextoOscuro
 import com.albrimon.app.core.ui.theme.VerdeSalvia
 
+/**
+ * **Qué es:** Pantalla Compose.
+ * **Función principal:** Pantalla de inicio (tablero) con acceso a cada módulo.
+ */
 @Composable
 fun HomeScreen(
     navController: NavController,
@@ -69,7 +73,12 @@ fun HomeScreen(
             // Encabezado
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(text = "Hola, ${state.userName}", fontFamily = AccentFont, fontSize = 24.sp)
+                    Text(
+                        text = "Hola, ${state.userName}",
+                        modifier = Modifier.semantics { heading() },
+                        fontFamily = AccentFont,
+                        fontSize = 24.sp
+                    )
                     Text(
                         text = "Hoy es un gran día para crear algo increíble.",
                         fontSize = 12.sp,
@@ -110,7 +119,7 @@ fun HomeScreen(
             }
 
             // Módulos (cuadrícula de 2 columnas)
-            state.modules.filter { it.title != "Patrones" }.chunked(2).forEach { rowModules ->
+            state.modules.chunked(2).forEach { rowModules ->
                 Text(
                     text = "Albrimon v${BuildConfig.VERSION_NAME}",
                     modifier = Modifier.fillMaxWidth(),
@@ -137,7 +146,7 @@ private fun ModuleTile(module: HomeModule, modifier: Modifier = Modifier, onClic
     Card(
         modifier = modifier
             .height(112.dp)
-            .clickable { onClick() },
+            .clickable(onClickLabel = "Abrir ${module.title}", role = Role.Button) { onClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = module.color)
     ) {

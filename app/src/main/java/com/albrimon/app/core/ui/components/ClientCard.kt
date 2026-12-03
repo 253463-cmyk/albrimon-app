@@ -22,8 +22,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.albrimon.app.domain.model.Client
+import com.albrimon.app.domain.model.client.Client
 
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Tarjeta de un cliente en la lista: avatar con iniciales, nombre y resumen de talla y edad.
+ */
 @Composable
 fun ClientCard(client: Client, onClick: () -> Unit) {
     Card(

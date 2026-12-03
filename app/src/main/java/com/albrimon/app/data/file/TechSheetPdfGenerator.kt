@@ -5,9 +5,9 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
-import com.albrimon.app.domain.model.Client
-import com.albrimon.app.domain.model.PatternPiece
-import com.albrimon.app.domain.model.Project
+import com.albrimon.app.domain.model.client.Client
+import com.albrimon.app.domain.model.project.PatternPiece
+import com.albrimon.app.domain.model.project.Project
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.text.SimpleDateFormat
@@ -19,6 +19,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
+ * **Qué es:** Generador de archivos.
+ * **Función principal:** Crea la ficha técnica del proyecto en PDF (tamaño carta) con datos del proyecto, medidas del cliente y tabla de piezas.
+ *
  * Genera la ficha técnica de un proyecto en PDF con la API nativa de Android (PdfDocument),
  * sin librerías externas. El archivo queda en cache/pdfs y se comparte con FileProvider.
  */
