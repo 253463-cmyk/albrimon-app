@@ -55,12 +55,11 @@ android {
             // Release exige HTTPS. La URL del servidor publicado se define con albrimon.releaseBaseUrl.
             manifestPlaceholders["usesCleartext"] = "false"
             val releaseUrl = providers.gradleProperty("albrimon.releaseBaseUrl")
-                .orElse("https://albrimon-api.onrender.com/api/").get()
+                .orElse("https://albrimon-app.onrender.com/api/").get()
             buildConfigField("String", "BASE_URL", "\"$releaseUrl\"")
             if (keystoreProps.isNotEmpty()) signingConfig = signingConfigs.getByName("release")
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }
