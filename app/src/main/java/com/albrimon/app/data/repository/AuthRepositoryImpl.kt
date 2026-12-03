@@ -4,21 +4,21 @@ import com.albrimon.app.data.local.AlbrimonDatabase
 import com.albrimon.app.data.local.TokenStore
 import com.albrimon.app.data.remote.AlbrimonApi
 import com.albrimon.app.data.remote.ApiResult
-import com.albrimon.app.data.remote.dto.AuthResponse
-import com.albrimon.app.data.remote.dto.LoginRequest
-import com.albrimon.app.data.remote.dto.RegisterRequest
+import com.albrimon.app.data.remote.dto.auth.AuthResponse
+import com.albrimon.app.data.remote.dto.auth.LoginRequest
+import com.albrimon.app.data.remote.dto.auth.RegisterRequest
 import com.albrimon.app.data.remote.safeApiCall
-import com.albrimon.app.domain.model.Session
+import com.albrimon.app.domain.model.auth.Session
+import com.albrimon.app.domain.repository.AuthRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
-import com.albrimon.app.domain.repository.AuthRepository
 
 /**
- * Autenticación contra la API (POST /api/auth/login y /api/auth/register).
- * Guarda el JWT y los datos del usuario en DataStore para mantener la sesión.
+ * **Qué es:** Implementación de repositorio.
+ * **Función principal:** Inicia sesión y registra usuarios con la API (POST /api/auth/login y /api/auth/register) y guarda el JWT y los datos del usuario en DataStore para mantener la sesión.
  */
 @Singleton
 class AuthRepositoryImpl @Inject constructor(

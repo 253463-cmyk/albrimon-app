@@ -9,23 +9,26 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.albrimon.app.presentation.auth.LoginScreen
-import com.albrimon.app.presentation.auth.RegisterScreen
-import com.albrimon.app.presentation.auth.WelcomeScreen
-import com.albrimon.app.presentation.client.ClientDetailScreen
-import com.albrimon.app.presentation.client.ClientFormScreen
-import com.albrimon.app.presentation.client.ClientListScreen
 import com.albrimon.app.core.ui.components.AlbrimonLoadingScreen
-import com.albrimon.app.core.ui.components.ComingSoonScreen
+import com.albrimon.app.presentation.auth.login.LoginScreen
+import com.albrimon.app.presentation.auth.register.RegisterScreen
+import com.albrimon.app.presentation.auth.welcome.WelcomeScreen
+import com.albrimon.app.presentation.client.detail.ClientDetailScreen
+import com.albrimon.app.presentation.client.form.ClientFormScreen
+import com.albrimon.app.presentation.client.list.ClientListScreen
 import com.albrimon.app.presentation.cost.CostCalculatorScreen
 import com.albrimon.app.presentation.home.HomeScreen
-import com.albrimon.app.presentation.project.ProjectDetailScreen
-import com.albrimon.app.presentation.project.ProjectFormScreen
-import com.albrimon.app.presentation.project.ProjectListScreen
-import com.albrimon.app.presentation.scrap.CutPlanScreen
-import com.albrimon.app.presentation.scrap.ScrapFormScreen
-import com.albrimon.app.presentation.scrap.ScrapListScreen
+import com.albrimon.app.presentation.project.detail.ProjectDetailScreen
+import com.albrimon.app.presentation.project.form.ProjectFormScreen
+import com.albrimon.app.presentation.project.list.ProjectListScreen
+import com.albrimon.app.presentation.scrap.form.ScrapFormScreen
+import com.albrimon.app.presentation.scrap.list.ScrapListScreen
+import com.albrimon.app.presentation.scrap.plan.CutPlanScreen
 
+/**
+ * **Qué es:** Grafo de navegación.
+ * **Función principal:** Declara todas las pantallas de la app y cómo se llega de una a otra con Navigation Compose.
+ */
 @Composable
 fun AppNavGraph(startViewModel: StartViewModel = hiltViewModel()) {
     val navController = rememberNavController()
@@ -126,9 +129,5 @@ fun AppNavGraph(startViewModel: StartViewModel = hiltViewModel()) {
             arguments = listOf(navArgument("projectId") { type = NavType.LongType; defaultValue = -1L })
         ) { CutPlanScreen(navController = navController) }
 
-        composable(Routes.SOON) { backStackEntry ->
-            val title = backStackEntry.arguments?.getString("title") ?: "Próximamente"
-            ComingSoonScreen(title = title, navController = navController)
-        }
     }
 }

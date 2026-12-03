@@ -1,3 +1,7 @@
+/**
+ * **Qué es:** Archivo de tema.
+ * **Función principal:** Familias tipográficas y estilos de texto de la guía de estilo de Albrimon.
+ */
 package com.albrimon.app.core.ui.theme
 
 import androidx.compose.material3.Typography
@@ -6,9 +10,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// El diseño usa Playfair Display (acentos) y Montserrat (texto general).
-// Mientras no se agreguen los .ttf en res/font, se usan Serif y SansSerif del sistema.
-// Para cambiarlas: val AccentFont = FontFamily(Font(R.font.playfair_display)) y igual con Montserrat.
 val AccentFont: FontFamily = FontFamily.Serif
 val BodyFont: FontFamily = FontFamily.SansSerif
 

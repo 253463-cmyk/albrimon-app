@@ -1,5 +1,7 @@
 package com.albrimon.app.domain.cut
 
+import com.albrimon.app.domain.model.cut.Piece
+import com.albrimon.app.domain.model.cut.ScrapSlot
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

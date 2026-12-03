@@ -1,24 +1,15 @@
 package com.albrimon.app.domain.cost
 
-/*
+import com.albrimon.app.domain.model.cost.CostBreakdown
+import com.albrimon.app.domain.model.cost.MaterialLine
+
+/**
+ * **Qué es:** Objeto de lógica de negocio.
+ * **Función principal:** Calcula el costo estimado de una prenda: materiales, mano de obra, imprevistos e IVA.
+ *
  * Lógica del presupuesto de confección. Kotlin puro (sin Android) para probarla con JUnit.
  * Fórmula: base = materiales + mano de obra; imprevistos = base × %; IVA = (base + imprevistos) × %.
  */
-
-/** Un material del presupuesto, ya convertido a números. */
-data class MaterialLine(val quantity: Double, val unitPrice: Double) {
-    val subtotal: Double get() = quantity * unitPrice
-}
-
-data class CostBreakdown(
-    val materials: Double,
-    val labor: Double,
-    val base: Double,
-    val contingency: Double,
-    val tax: Double,
-    val total: Double
-)
-
 object CostCalculator {
 
     fun calculate(

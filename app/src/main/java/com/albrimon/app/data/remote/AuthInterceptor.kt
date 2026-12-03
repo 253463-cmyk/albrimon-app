@@ -7,7 +7,10 @@ import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response
 
-/** Agrega el JWT guardado en DataStore a cada petición. OkHttp ya corre en un hilo de red. */
+/**
+ * **Qué es:** Interceptor de OkHttp.
+ * **Función principal:** Agrega el JWT guardado a cada petición (encabezado Authorization: Bearer).
+ */
 class AuthInterceptor @Inject constructor(
     private val tokenStore: TokenStore
 ) : Interceptor {

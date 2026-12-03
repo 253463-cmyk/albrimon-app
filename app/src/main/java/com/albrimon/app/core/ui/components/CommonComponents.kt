@@ -10,8 +10,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -30,12 +33,15 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -46,12 +52,17 @@ import androidx.compose.ui.unit.sp
 import com.albrimon.app.core.ui.theme.AccentFont
 import com.albrimon.app.core.ui.theme.AmarilloCampana
 import com.albrimon.app.core.ui.theme.Dorado
+import com.albrimon.app.core.ui.theme.DoradoBorde
 
-/** Logo de texto: estrella dorada + "Albrimon" + lema. */
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Muestra la marca de texto de Albrimon (estrella dorada, nombre y lema).
+ */
 @Composable
 fun AlbrimonLogo(modifier: Modifier = Modifier, showTagline: Boolean = true, nameSize: Int = 44) {
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = "✦", color = Dorado, fontSize = (nameSize / 2).sp)
+        // Adorno: el lector de pantalla no debe leerlo como "estrella"
+        Text(text = "✦", color = Dorado, fontSize = (nameSize / 2).sp, modifier = Modifier.clearAndSetSemantics {})
         Text(
             text = "Albrimon",
             fontFamily = AccentFont,
@@ -61,7 +72,7 @@ fun AlbrimonLogo(modifier: Modifier = Modifier, showTagline: Boolean = true, nam
         if (showTagline) {
             Text(
                 text = "TU TALLER, EN EQUILIBRIO.",
-                fontSize = 9.sp,
+                fontSize = 11.sp,
                 letterSpacing = 1.5.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -69,6 +80,10 @@ fun AlbrimonLogo(modifier: Modifier = Modifier, showTagline: Boolean = true, nam
     }
 }
 
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Campo de texto con ícono, borde dorado y ojo para mostrar u ocultar contraseñas.
+ */
 @Composable
 fun AlbrimonTextField(
     value: String,
@@ -85,7 +100,8 @@ fun AlbrimonTextField(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text(text = placeholder, fontSize = 14.sp) },
+        // "label" (no "placeholder"): el nombre del campo sigue disponible para lectores de pantalla aunque ya tenga texto
+        label = { Text(text = placeholder, fontSize = 14.sp) },
         leadingIcon = { Icon(imageVector = leadingIcon, contentDescription = null) },
         trailingIcon = if (isPassword) {
             {
@@ -102,8 +118,8 @@ fun AlbrimonTextField(
         singleLine = true,
         shape = RoundedCornerShape(12.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = Dorado,
-            unfocusedBorderColor = Dorado.copy(alpha = 0.6f),
+            focusedBorderColor = DoradoBorde,
+            unfocusedBorderColor = DoradoBorde,
             focusedContainerColor = Color.Transparent,
             unfocusedContainerColor = Color.Transparent,
             unfocusedLeadingIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -112,13 +128,17 @@ fun AlbrimonTextField(
     )
 }
 
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Botón principal en forma de píldora para la acción más importante de cada pantalla.
+ */
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
-            .height(52.dp),
+            .heightIn(min = 52.dp), // crece si el usuario agranda el texto del sistema
         shape = RoundedCornerShape(26.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = MaterialTheme.colorScheme.primary,
@@ -129,6 +149,10 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
     }
 }
 
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Campo de búsqueda de esquinas redondeadas para filtrar listas.
+ */
 @Composable
 fun SearchField(
     value: String,
@@ -153,7 +177,10 @@ fun SearchField(
     )
 }
 
-/** Filtros tipo "pastilla": Todos / Activos / Inactivos. */
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Filtros en forma de píldora (Todos / Activos / Inactivos) para las listas.
+ */
 @Composable
 fun FilterPills(
     options: List<String>,
@@ -161,14 +188,14 @@ fun FilterPills(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(modifier = modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEachIndexed { index, label ->
             val selected = index == selectedIndex
             Surface(
                 modifier = Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(50))
-                    .clickable { onSelect(index) },
+                    .selectable(selected = selected, role = Role.RadioButton, onClick = { onSelect(index) }),
                 shape = RoundedCornerShape(50),
                 color = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
                 border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant)
@@ -186,14 +213,19 @@ fun FilterPills(
     }
 }
 
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Ícono de campana de notificaciones del encabezado (por ahora solo decorativo).
+ */
 @Composable
 fun NotificationBell(modifier: Modifier = Modifier, onClick: () -> Unit = {}) {
     Box(
         modifier = modifier
+            .minimumInteractiveComponentSize()
             .size(40.dp)
             .clip(CircleShape)
             .background(AmarilloCampana)
-            .clickable { onClick() },
+            .clickable(onClickLabel = "Abrir notificaciones", role = Role.Button) { onClick() },
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -205,6 +237,10 @@ fun NotificationBell(modifier: Modifier = Modifier, onClick: () -> Unit = {}) {
     }
 }
 
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Círculo con las iniciales de una persona.
+ */
 @Composable
 fun InitialsAvatar(name: String, size: Dp = 56.dp) {
     val initials = name.trim().split(" ")
@@ -227,7 +263,10 @@ fun InitialsAvatar(name: String, size: Dp = 56.dp) {
     }
 }
 
-/** Pantalla de carga con la marca: se usa mientras una operación real espera respuesta. */
+/**
+ * **Qué es:** Componente Compose reutilizable.
+ * **Función principal:** Pantalla de carga con la marca, mientras una operación espera respuesta.
+ */
 @Composable
 fun AlbrimonLoadingScreen(message: String = "Preparando tu espacio...") {
     Box(

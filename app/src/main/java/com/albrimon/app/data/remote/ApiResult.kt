@@ -5,7 +5,12 @@ import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
 
-/** Resultado de una llamada a la API: nunca lanza excepciones hacia el ViewModel. */
+/**
+ * **Qué es:** Clase sellada de resultado.
+ * **Función principal:** Representa el éxito o el fallo de una llamada a la API sin lanzar excepciones hacia los ViewModels.
+ *
+ * Resultado de una llamada a la API: nunca lanza excepciones hacia el ViewModel.
+ */
 sealed interface ApiResult<out T> {
     data class Success<T>(val data: T) : ApiResult<T>
 
@@ -22,7 +27,10 @@ sealed interface ApiResult<out T> {
 
 private data class ErrorBody(val error: String? = null)
 
-/** Ejecuta una llamada de Retrofit y traduce los errores a mensajes en español. */
+/**
+ * **Qué es:** Utilidad.
+ * **Función principal:** Ejecuta una llamada de Retrofit y traduce los errores de red y HTTP a mensajes en español.
+ */
 suspend fun <T> safeApiCall(block: suspend () -> T): ApiResult<T> =
     try {
         ApiResult.Success(block())

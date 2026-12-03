@@ -14,7 +14,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
-/** Hilt: enlaza cada contrato de domain/repository con su implementación en data/repository. */
+/**
+ * **Qué es:** Módulo Hilt.
+ * **Función principal:** Enlaza cada contrato de domain/repository con su implementación en data/repository.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {

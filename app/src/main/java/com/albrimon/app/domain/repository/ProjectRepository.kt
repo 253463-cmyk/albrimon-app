@@ -1,12 +1,15 @@
 package com.albrimon.app.domain.repository
 
 import com.albrimon.app.data.remote.ApiResult
-import com.albrimon.app.data.remote.dto.PieceRequest
-import com.albrimon.app.domain.model.PatternPiece
-import com.albrimon.app.domain.model.Project
-import com.albrimon.app.domain.model.ProjectStatus
+import com.albrimon.app.data.remote.dto.project.PieceRequest
+import com.albrimon.app.domain.model.project.PatternPiece
+import com.albrimon.app.domain.model.project.Project
+import com.albrimon.app.domain.model.project.ProjectStatus
 
-/** Contrato de proyectos y sus piezas de patronaje. */
+/**
+ * **Qué es:** Contrato (interfaz) de repositorio.
+ * **Función principal:** Define cómo se consultan, crean y actualizan los proyectos y sus piezas de patronaje.
+ */
 interface ProjectRepository {
     suspend fun projects(): ApiResult<List<Project>>
 

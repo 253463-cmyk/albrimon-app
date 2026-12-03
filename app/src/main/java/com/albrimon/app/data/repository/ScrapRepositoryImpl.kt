@@ -3,25 +3,27 @@ package com.albrimon.app.data.repository
 import com.albrimon.app.data.local.PhotoStorage
 import com.albrimon.app.data.local.dao.ScrapDao
 import com.albrimon.app.data.local.dao.UsageDao
-import com.albrimon.app.domain.model.Scrap
-import com.albrimon.app.domain.model.ScrapUsage
+import com.albrimon.app.data.local.entity.toDomain
 import com.albrimon.app.data.remote.AlbrimonApi
 import com.albrimon.app.data.remote.ApiResult
-import com.albrimon.app.data.remote.dto.ApplyPlanRequest
-import com.albrimon.app.data.remote.dto.PieceDto
-import com.albrimon.app.data.remote.dto.ProjectDto
-import com.albrimon.app.data.remote.dto.ScrapRequest
-import com.albrimon.app.data.remote.dto.UsageInput
+import com.albrimon.app.data.remote.dto.project.PieceDto
+import com.albrimon.app.data.remote.dto.project.ProjectDto
+import com.albrimon.app.data.remote.dto.scrap.ApplyPlanRequest
+import com.albrimon.app.data.remote.dto.scrap.ScrapRequest
+import com.albrimon.app.data.remote.dto.scrap.UsageInput
+import com.albrimon.app.data.remote.dto.scrap.toEntity
 import com.albrimon.app.data.remote.safeApiCall
+import com.albrimon.app.domain.model.scrap.Scrap
+import com.albrimon.app.domain.model.scrap.ScrapUsage
+import com.albrimon.app.domain.repository.ScrapRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import com.albrimon.app.domain.repository.ScrapRepository
 
 /**
- * Único punto de acceso a retazos para los ViewModels.
- * API (Spring Boot) = fuente de verdad; Room = caché que permite ver el inventario sin conexión.
+ * **Qué es:** Implementación de repositorio.
+ * **Función principal:** Único punto de acceso a retazos para los ViewModels: la API es la fuente de verdad y Room es la caché que permite ver el inventario sin conexión.
  */
 @Singleton
 class ScrapRepositoryImpl @Inject constructor(

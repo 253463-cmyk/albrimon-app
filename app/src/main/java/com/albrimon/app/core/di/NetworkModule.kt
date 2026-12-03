@@ -14,7 +14,10 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-/** Hilt: cómo crear el cliente HTTP y Retrofit (una sola instancia para toda la app). */
+/**
+ * **Qué es:** Módulo Hilt.
+ * **Función principal:** Indica a Hilt cómo crear OkHttp, Retrofit y la interfaz AlbrimonApi (una sola instancia).
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
@@ -25,8 +28,9 @@ object NetworkModule {
         OkHttpClient.Builder()
             .addInterceptor(authInterceptor)
             .addInterceptor(HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC })
-            .connectTimeout(8, TimeUnit.SECONDS)
-            .readTimeout(15, TimeUnit.SECONDS)
+            // Un servidor gratuito "dormido" tarda hasta ~1 min en despertar: se espera antes de mostrar el error
+            .connectTimeout(60, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
             .build()
 
     @Provides

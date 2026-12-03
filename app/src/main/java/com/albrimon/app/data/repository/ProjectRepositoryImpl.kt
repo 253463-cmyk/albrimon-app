@@ -2,17 +2,21 @@ package com.albrimon.app.data.repository
 
 import com.albrimon.app.data.remote.AlbrimonApi
 import com.albrimon.app.data.remote.ApiResult
-import com.albrimon.app.data.remote.dto.PieceRequest
-import com.albrimon.app.data.remote.dto.ProjectRequest
+import com.albrimon.app.data.remote.dto.project.PieceRequest
+import com.albrimon.app.data.remote.dto.project.ProjectRequest
+import com.albrimon.app.data.remote.dto.project.toDomain
 import com.albrimon.app.data.remote.safeApiCall
-import com.albrimon.app.domain.model.PatternPiece
-import com.albrimon.app.domain.model.Project
-import com.albrimon.app.domain.model.ProjectStatus
+import com.albrimon.app.domain.model.project.PatternPiece
+import com.albrimon.app.domain.model.project.Project
+import com.albrimon.app.domain.model.project.ProjectStatus
+import com.albrimon.app.domain.repository.ProjectRepository
 import javax.inject.Inject
 import javax.inject.Singleton
-import com.albrimon.app.domain.repository.ProjectRepository
 
-/** Proyectos y sus piezas de patronaje, desde la API REST (/api/projects). */
+/**
+ * **Qué es:** Implementación de repositorio.
+ * **Función principal:** Obtiene y modifica proyectos y sus piezas de patronaje con la API REST (/api/projects).
+ */
 @Singleton
 class ProjectRepositoryImpl @Inject constructor(
     private val api: AlbrimonApi

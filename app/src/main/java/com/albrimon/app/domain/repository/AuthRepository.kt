@@ -1,10 +1,13 @@
 package com.albrimon.app.domain.repository
 
 import com.albrimon.app.data.remote.ApiResult
-import com.albrimon.app.domain.model.Session
+import com.albrimon.app.domain.model.auth.Session
 import kotlinx.coroutines.flow.Flow
 
-/** Contrato de autenticación: la UI y los ViewModels dependen de esto, no de Retrofit ni DataStore. */
+/**
+ * **Qué es:** Contrato (interfaz) de repositorio.
+ * **Función principal:** Define el inicio de sesión, el registro, la sesión guardada y el cierre de sesión; la UI y los ViewModels dependen de este contrato, no de Retrofit ni de DataStore.
+ */
 interface AuthRepository {
     val session: Flow<Session?>
 
